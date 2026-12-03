@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechPulse - Tailwind</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand: #7c6cff;
+        --radius-card: 16px;
+      }
+
+      @keyframes pulse-soft {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+    </style>
+    <!-- მთელი განლაგება, ფერები, მომრგვალებული კუთხეები და მდგომარეობები Tailwind-ის კლასებითა და @theme ტოკენებით გავაკეთე, რადგან ასე სტილები ერთიანად და სწრაფად იმართება. ცალკე CSS ფაილი საერთოდ არ გამომიყენებია და დამატებითი სტილებიც პირდაპირ HTML დოკუმენტში დავტოვე, რათა გვერდმა მარტივად და დამოუკიდებლად იმუშაოს. -->
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
+    <header class="bg-slate-900 border-b border-slate-800 px-6 py-4">
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+      >
+        <div class="flex items-center justify-between">
+          <a href="#" class="text-2xl font-bold text-brand">TechPulse</a>
+        </div>
+        <p class="hidden md:block text-sm text-slate-400">
+          მობილურ ეკრანზე ეს ტექსტი დამალულია, 768px-დან კი ჩანს.
+        </p>
+        <!-- Mobile-first ნიშნავს, რომ ჯერ მობილურის ეკრანისთვის ვწერთ სტილებს და მერე დიდ ეკრანებზე md: და lg: ზღვრებით ვცვლით. -->
+        <nav class="flex flex-col md:flex-row gap-2 md:gap-6">
+          <a href="#" class="text-slate-300 hover:text-white transition-colors"
+            >მთავარი</a
+          >
+          <a
+            href="#catalog"
+            class="text-slate-300 hover:text-white transition-colors"
+            >პროდუქტები</a
+          >
+          <a href="#" class="text-slate-300 hover:text-white transition-colors"
+            >კონტაქტი</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main id="catalog" class="max-w-6xl mx-auto px-6 py-10">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-white mb-2">პოპულარული გაჯეტები</h1>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- ბარათი 1 -->
+        <article
+          class="group bg-slate-900 p-6 border border-slate-800 hover:border-blue-500/50 rounded-xl shadow-md flex flex-col justify-between transition-colors"
+        >
+          <div>
+            <img
+              src="https://img.freepik.com/free-vector/smart-phone-flat-style_78370-4084.jpg?semt=ais_hybrid&w=740&q=80"
+              alt="სმარტფონი"
+              class="w-full h-48 object-cover rounded-lg mb-4"
+            />
+            <div class="flex items-center justify-between mb-2">
+              <h2
+                class="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors"
+              >
+                სმარტფონი პრო
+              </h2>
+              <span
+                class="text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all"
+                >&rarr;</span
+              >
+            </div>
+            <p class="text-lg font-bold text-rose-400 mb-4">1,799 ₾</p>
+          </div>
+          <a
+            href="#"
+            class="inline-block text-center bg-blue-600 hover:bg-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-400/50 text-white font-medium px-4 py-2.5 rounded-lg transition"
+          >
+            დეტალურად
+          </a>
+        </article>
+        <!-- ბარათი 2 -->
+        <article
+          class="group bg-slate-900 p-6 border border-brand rounded-card shadow-md flex flex-col justify-between transition-colors"
+        >
+          <div>
+            <img
+              src="https://s3.zoommer.ge/site/27ab819c-a30f-423a-94a0-36ef9f96384d_Thumb.jpeg"
+              alt="უსადენო ყურსასმენი"
+              class="w-full h-48 object-cover rounded-lg mb-4"
+            />
+            <div class="flex items-center justify-between mb-2">
+              <h2
+                class="text-xl font-semibold text-brand group-hover:text-blue-400 transition-colors"
+              >
+                უსადენო ყურსასმენი
+              </h2>
+              <span
+                class="text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all"
+                >&rarr;</span
+              >
+            </div>
+            <p class="text-lg font-bold text-rose-400 mb-4">349 ₾</p>
+          </div>
+          <a
+            href="#"
+            class="inline-block text-center bg-brand hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-blue-400/50 text-white font-medium px-4 py-2.5 rounded-lg transition"
+          >
+            დეტალურად
+          </a>
+        </article>
+        <!-- ბარათი 3 -->
+        <article
+          class="bg-slate-900 p-6 border border-slate-800 rounded-xl shadow-md flex flex-col justify-between"
+        >
+          <div>
+            <img
+              src="https://www.leafstudios.in/cdn/shop/files/1_1099cd20-7237-4bdf-a180-b7126de5ef3d_1024x1024.png?v=1722230645"
+              alt="სმარტ საათი"
+              class="w-full h-48 object-cover rounded-lg mb-4"
+            />
+            <span
+              class="inline-block mb-2 px-2.5 py-0.5 text-xs font-semibold text-white bg-brand rounded-full animate-[pulse-soft_2s_ease-in-out_infinite]"
+              >NEW</span
+            >
+            <h2 class="text-xl font-semibold text-white mb-2">
+              სმარტ საათი ULTRA
+            </h2>
+            <p class="text-lg font-bold text-rose-400 mb-4">999 ₾</p>
+          </div>
+          <a
+            href="#"
+            class="inline-block text-center bg-blue-600 hover:bg-blue-500 text-white font-medium px-4 py-2.5 rounded-lg transition-colors"
+          >
+            დეტალურად
+          </a>
+        </article>
+      </div>
+      <!-- ფოკუსის სტილის ამოღება არ შეიძლება, რადგან კლავიატურით (Tab ღილაკით) ნავიგაციისას მომხმარებელმა უნდა დაინახოს, რომელ ელემენტზეა გაჩერებული (Accessibility). -->
+      <section
+        class="mt-12 pt-8 border-t border-slate-800 flex flex-wrap items-center gap-4"
+      >
+        <button
+          type="button"
+          class="px-5 py-3 rounded-card bg-brand text-white font-semibold hover:opacity-90 focus:outline-none focus:ring-4 focus:ring-blue-400 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer"
+        >
+          შეკვეთის გაგზავნა
+        </button>
+        <button
+          type="button"
+          disabled
+          class="px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-400 disabled:opacity-50 disabled:cursor-not-allowed transition"
+        >
+          მარაგი ამოწურულია
+        </button>
+      </section>
+    </main>
+  </body>
+</html>
